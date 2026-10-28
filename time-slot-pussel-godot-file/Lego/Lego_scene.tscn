@@ -1,3 +1,19 @@
 [gd_scene format=3 uid="uid://drxeyfe37n0cm"]
 
-[node name="LegoScene" type="Node3D" unique_id=176243303]
+[ext_resource type="Script" uid="uid://d3djlbdhsm0eu" path="res://Lego/Lego_karaktär.gd" id="1_sampu"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8vb8n"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8vb8n"]
+
+[node name="LegoScene" type="CharacterBody3D" unique_id=1634495223]
+script = ExtResource("1_sampu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=242556174]
+shape = SubResource("CapsuleShape3D_8vb8n")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=30993364]
+mesh = SubResource("CapsuleMesh_8vb8n")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1990965920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56955016, -0.40286183)
