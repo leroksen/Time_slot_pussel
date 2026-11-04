@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://x6b4sr0qavqx"]
+
+[ext_resource type="Script" uid="uid://csb86wo3j7bkl" path="res://Lego/dörr_flip_flop.gd" id="1_48vso"]
+[ext_resource type="Script" uid="uid://du4yhcgqrdnru" path="res://Lego/spak.gd" id="2_nrups"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8vb8n"]
+size = Vector3(0.2, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8vb8n"]
+size = Vector3(0.2, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_356rg"]
+size = Vector3(0.1, 1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_48vso"]
+size = Vector3(0.1, 1, 0.1)
+
+[node name="DörrFlipFlop" type="Node3D" unique_id=898321885]
+script = ExtResource("1_48vso")
+
+[node name="Dörr_1" type="StaticBody3D" parent="." unique_id=722642465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.134346, 0, 0)
+
+[node name="Dörr_1_collision_shape" type="CollisionShape3D" parent="Dörr_1" unique_id=912581379]
+shape = SubResource("BoxShape3D_8vb8n")
+metadata/_edit_lock_ = true
+
+[node name="Dörr_1_mesh" type="MeshInstance3D" parent="Dörr_1" unique_id=524658657]
+mesh = SubResource("BoxMesh_8vb8n")
+metadata/_edit_lock_ = true
+
+[node name="Dörr_2" type="StaticBody3D" parent="." unique_id=1229824965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6535645, 0, 0)
+visible = false
+collision_layer = 0
+
+[node name="Dörr_2_collision_shape" type="CollisionShape3D" parent="Dörr_2" unique_id=710294435]
+shape = SubResource("BoxShape3D_8vb8n")
+metadata/_edit_lock_ = true
+
+[node name="Dörr_2_mesh" type="MeshInstance3D" parent="Dörr_2" unique_id=760487876]
+mesh = SubResource("BoxMesh_8vb8n")
+metadata/_edit_lock_ = true
+
+[node name="Spak" type="StaticBody3D" parent="." unique_id=957089133 groups=["Interactables"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+script = ExtResource("2_nrups")
+
+[node name="Spak_mesh" type="MeshInstance3D" parent="Spak" unique_id=26461086]
+mesh = SubResource("BoxMesh_356rg")
+metadata/_edit_lock_ = true
+
+[node name="Spak_collision_shape" type="CollisionShape3D" parent="Spak" unique_id=1553072504]
+shape = SubResource("BoxShape3D_48vso")
+metadata/_edit_lock_ = true

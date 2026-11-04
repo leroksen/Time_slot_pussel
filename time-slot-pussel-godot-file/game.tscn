@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c1pp028igog3f"]
 
-[ext_resource type="PackedScene" uid="uid://drxeyfe37n0cm" path="res://Lego/Lego_scene.tscn" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://drxeyfe37n0cm" path="res://Lego/Karaktär.tscn" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://x6b4sr0qavqx" path="res://Lego/Dörr_flip_flop.tscn" id="2_e2o6t"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mwb40"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -18,7 +19,9 @@ glow_enabled = true
 size = Vector3(1000, 1, 1000)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8vb8n"]
-size = Vector3(1000, 1, 1000)
+size = Vector3(50, 1, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_80nbo"]
 
 [node name="Game" type="Node3D" unique_id=1904170729]
 
@@ -29,13 +32,20 @@ environment = SubResource("Environment_e2o6t")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=10216448]
+[node name="Ground" type="StaticBody3D" parent="." unique_id=661392359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1576989524]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1576989524]
 shape = SubResource("BoxShape3D_8vb8n")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=775725575]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=775725575]
 mesh = SubResource("BoxMesh_8vb8n")
 
-[node name="LegoScene" parent="." unique_id=1634495223 instance=ExtResource("1_80nbo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6887549, 0)
+[node name="Test object" type="MeshInstance3D" parent="." unique_id=1846435170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.9958355)
+mesh = SubResource("BoxMesh_80nbo")
+
+[node name="DörrFlipFlop" parent="." unique_id=898321885 instance=ExtResource("2_e2o6t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -5)
+
+[node name="Karaktär" parent="." unique_id=1634495223 instance=ExtResource("1_80nbo")]
