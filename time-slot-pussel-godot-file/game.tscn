@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://drxeyfe37n0cm" path="res://Lego/Karaktär.tscn" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://x6b4sr0qavqx" path="res://Lego/Dörr_flip_flop.tscn" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://dtuhkilarr2eq" path="res://Ui/interactable_label.gd" id="3_feb5d"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mwb40"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -49,3 +50,22 @@ mesh = SubResource("BoxMesh_80nbo")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -5)
 
 [node name="Karaktär" parent="." unique_id=1634495223 instance=ExtResource("1_80nbo")]
+
+[node name="Ui" type="CanvasLayer" parent="." unique_id=320655722]
+
+[node name="Interactable_label" type="Label" parent="Ui" unique_id=703810056]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "F"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_feb5d")

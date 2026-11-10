@@ -6,6 +6,8 @@ const JUMP_VELOCITY = 4.5
 
 @onready var cast := $RayCast3D
 
+var visible_interactable = null
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -31,12 +33,18 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
+	if visible_interactable:
+		if Input.is_action_just_pressed("Interact"):
+			visible_interactable.interact()
+	
 	if cast.get_collider():
 		var  col : Node3D = cast.get_collider()
 		if col.is_in_group("Interactables"):
-			col.interact()
-		pass
-
+			Signal_bus.interactable_seen.emit()
+			visible_interactable = col
+	else: 
+		Signal_bus.interactable_unseen.emit() 
+		visible_interactable = null
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
