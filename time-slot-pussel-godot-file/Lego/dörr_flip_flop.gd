@@ -3,17 +3,8 @@ extends Node3D
 @onready var d_1 = $"Dörr_1"
 @onready var d_2 = $"Dörr_2"
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
+#function that flips what door is ope
+#rudamentary could be better as it only makes them invisible and turns of their collision with the player
 func flip():
 	if d_1.get_collision_layer_value(1):
 		d_1.collision_layer = false

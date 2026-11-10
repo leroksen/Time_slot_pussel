@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://csb86wo3j7bkl" path="res://Lego/dörr_flip_flop.gd" id="1_48vso"]
 [ext_resource type="Script" uid="uid://du4yhcgqrdnru" path="res://Lego/spak.gd" id="2_nrups"]
+[ext_resource type="Script" uid="uid://gu5j3x3ehp5a" path="res://time_save_component.gd" id="3_1bokq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8vb8n"]
 size = Vector3(0.2, 2, 1)
@@ -53,3 +54,9 @@ metadata/_edit_lock_ = true
 [node name="Spak_collision_shape" type="CollisionShape3D" parent="Spak" unique_id=1553072504]
 shape = SubResource("BoxShape3D_48vso")
 metadata/_edit_lock_ = true
+
+[node name="time_save_component" type="Node" parent="." unique_id=1331634082 node_paths=PackedStringArray("target")]
+script = ExtResource("3_1bokq")
+target = NodePath("..")
+properties = Array[String](["Dörr_1:collision_layer", "Dörr_2:collision_layer", "Dörr_1:visible", "Dörr_2:visible"])
+metadata/_custom_type_script = "uid://gu5j3x3ehp5a"

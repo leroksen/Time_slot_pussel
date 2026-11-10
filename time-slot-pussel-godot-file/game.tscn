@@ -51,6 +51,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -5)
 
 [node name="Karaktär" parent="." unique_id=1634495223 instance=ExtResource("1_80nbo")]
 
+[node name="DörrFlipFlop2" parent="." unique_id=1408486550 instance=ExtResource("2_e2o6t")]
+
 [node name="Ui" type="CanvasLayer" parent="." unique_id=320655722]
 
 [node name="Interactable_label" type="Label" parent="Ui" unique_id=703810056]
