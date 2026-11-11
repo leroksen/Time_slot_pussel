@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://dwxsorb1subku"]
+
+[ext_resource type="PackedScene" uid="uid://x6b4sr0qavqx" path="res://Lego/Dörr_flip_flop.tscn" id="1_7h25h"]
+[ext_resource type="PackedScene" uid="uid://drxeyfe37n0cm" path="res://Lego/Karaktär.tscn" id="2_jcihl"]
+[ext_resource type="PackedScene" uid="uid://cahpuhyugkiq0" path="res://Ui/UI.tscn" id="3_jcihl"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7h25h"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_jcihl"]
+sky_material = SubResource("ProceduralSkyMaterial_7h25h")
+
+[sub_resource type="Environment" id="Environment_gpce4"]
+background_mode = 2
+sky = SubResource("Sky_jcihl")
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_8vb8n"]
+size = Vector3(10, 1, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8vb8n"]
+size = Vector3(10, 1, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x2p3n"]
+size = Vector3(10, 5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b3vu2"]
+size = Vector3(10, 5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jcihl"]
+size = Vector3(0.5, 1.5, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gpce4"]
+size = Vector3(0.5, 1.5, 2)
+
+[node name="TestLevel1" type="Node3D" unique_id=1234144792]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=284503999]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1356211676]
+environment = SubResource("Environment_gpce4")
+
+[node name="DörrFlipFlop" parent="." unique_id=898321885 instance=ExtResource("1_7h25h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Dörr_1" parent="DörrFlipFlop" index="0" unique_id=722642465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+
+[node name="Dörr_2" parent="DörrFlipFlop" index="1" unique_id=1229824965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Spak" parent="DörrFlipFlop" index="2" unique_id=957089133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2086244, -0.5, -1.9289662)
+
+[node name="Karaktär" parent="." unique_id=1634495223 instance=ExtResource("2_jcihl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.118968, 1.6419499, 0)
+
+[node name="Ui" parent="." unique_id=1494267920 instance=ExtResource("3_jcihl")]
+
+[node name="Basic_geometry" type="Node3D" parent="." unique_id=1949116050]
+
+[node name="Ground" type="StaticBody3D" parent="Basic_geometry" unique_id=1887313988]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Basic_geometry/Ground" unique_id=1877962926]
+mesh = SubResource("BoxMesh_8vb8n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Basic_geometry/Ground" unique_id=501818292]
+shape = SubResource("BoxShape3D_8vb8n")
+
+[node name="Wall_1" type="StaticBody3D" parent="Basic_geometry" unique_id=922424642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Basic_geometry/Wall_1" unique_id=1190178793]
+mesh = SubResource("BoxMesh_x2p3n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Basic_geometry/Wall_1" unique_id=531769908]
+shape = SubResource("BoxShape3D_b3vu2")
+
+[node name="Wall_2" type="StaticBody3D" parent="Basic_geometry" unique_id=1163663686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Basic_geometry/Wall_2" unique_id=1841919541]
+mesh = SubResource("BoxMesh_x2p3n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Basic_geometry/Wall_2" unique_id=1498142194]
+shape = SubResource("BoxShape3D_b3vu2")
+
+[node name="Inner_wall_1" type="StaticBody3D" parent="Basic_geometry" unique_id=2116228756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.25, 1.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Basic_geometry/Inner_wall_1" unique_id=1871393299]
+mesh = SubResource("BoxMesh_jcihl")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Basic_geometry/Inner_wall_1" unique_id=898185363]
+shape = SubResource("BoxShape3D_gpce4")
+metadata/_edit_lock_ = true
+
+[node name="Inner_wall_2" type="StaticBody3D" parent="Basic_geometry" unique_id=1029157469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.25, -1.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Basic_geometry/Inner_wall_2" unique_id=859327332]
+mesh = SubResource("BoxMesh_jcihl")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Basic_geometry/Inner_wall_2" unique_id=1446651620]
+shape = SubResource("BoxShape3D_gpce4")
+metadata/_edit_lock_ = true
+
+[node name="Inner_wall_3" type="StaticBody3D" parent="Basic_geometry" unique_id=2037032667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.25, 1.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Basic_geometry/Inner_wall_3" unique_id=1070742003]
+mesh = SubResource("BoxMesh_jcihl")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Basic_geometry/Inner_wall_3" unique_id=24733627]
+shape = SubResource("BoxShape3D_gpce4")
+metadata/_edit_lock_ = true
+
+[node name="Inner_wall_4" type="StaticBody3D" parent="Basic_geometry" unique_id=1747346550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.25, -1.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Basic_geometry/Inner_wall_4" unique_id=2079781346]
+mesh = SubResource("BoxMesh_jcihl")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Basic_geometry/Inner_wall_4" unique_id=520967697]
+shape = SubResource("BoxShape3D_gpce4")
+metadata/_edit_lock_ = true
+
+[editable path="DörrFlipFlop"]

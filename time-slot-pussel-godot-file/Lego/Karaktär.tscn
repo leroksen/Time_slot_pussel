@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://d3djlbdhsm0eu" path="res://Lego/Lego_karaktär.gd" id="1_sampu"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8vb8n"]
+radius = 0.35
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_8vb8n"]
+radius = 0.35
 
 [node name="Karaktär" type="CharacterBody3D" unique_id=1634495223]
 script = ExtResource("1_sampu")
