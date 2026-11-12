@@ -17,15 +17,15 @@ func _process(delta: float) -> void:
 			velocity = ((player.find_child('carry_point').global_position - global_position).normalized()) * 10
 		elif global_position.distance_to(player.find_child('carry_point').global_position) >= 3:
 			is_held = false
+		
+		
 		move_and_slide()
 
 	#Drop
 	elif is_held == false:
 		self.reparent(player.get_parent())
-		if !is_on_floor():
-			velocity = Vector3.DOWN
-		elif is_on_floor():
-			velocity = Vector3.ZERO
+		
+		velocity += get_gravity()/5
 		move_and_slide()
 
 func interact() -> void:

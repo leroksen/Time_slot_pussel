@@ -8,19 +8,19 @@
 [sub_resource type="BoxMesh" id="BoxMesh_vm3pp"]
 
 [node name="FlyttbarLåda" type="CharacterBody3D" unique_id=125694889 groups=["Interactables"]]
+top_level = true
 script = ExtResource("1_ouhlm")
 
 [node name="time_save_component" type="Node" parent="." unique_id=1662584159 node_paths=PackedStringArray("target")]
 script = ExtResource("2_d4uba")
 target = NodePath("..")
+properties = Array[String]([":position:x", ":position:y", ":position:z"])
 metadata/_custom_type_script = "uid://gu5j3x3ehp5a"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=704757415]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_di5qi")
 metadata/_edit_lock_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=748067534]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 mesh = SubResource("BoxMesh_vm3pp")
 metadata/_edit_lock_ = true
