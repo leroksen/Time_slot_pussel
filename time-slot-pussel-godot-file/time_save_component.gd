@@ -4,7 +4,7 @@ class_name time_save_component
 # variable for the target node that has the properties that are stored
 @export var target : Node
 # array storing all of the variables that should be saved with a time save as strings
-# for a property on the target just write the property name
+# for a property on the target just write the property name example visible
 # for a subproperty of the target write a colon befor the property example :position:x
 # for a property of a child of the target write the childs name then a colon then the propert example Dörr_2:visible
 @export var properties : Array[String] = []
@@ -38,8 +38,6 @@ func load_state(state: Dictionary) -> void:
 
 # below are helper functions for converting names to names usable in code and getting variables and values from the names
 # i only kinda get how a lot of this works and dont at all for other parts but it works
-
-
 
 # Returns [node, property_path] for a string like "health", ":velocity:x" or "Sprite2D:modulate"
 func _resolve(p: String) -> Array:

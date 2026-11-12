@@ -3,7 +3,7 @@ extends Node3D
 @onready var d_1 = $"Dörr_1"
 @onready var d_2 = $"Dörr_2"
 
-#function that flips what door is ope
+#function that flips what door is open
 #rudamentary could be better as it only makes them invisible and turns of their collision with the player
 func flip():
 	if d_1.get_collision_layer_value(1):
