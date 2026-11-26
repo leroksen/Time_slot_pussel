@@ -23,7 +23,6 @@ func load_slot(slot : int):
 	if slots.has(slot):
 		load_state(slots[slot])
 
-
 func save_state() -> Dictionary:
 	var state := {}
 	for p in properties:
@@ -32,9 +31,30 @@ func save_state() -> Dictionary:
 	return state
 
 func load_state(state: Dictionary) -> void:
+	var body := target as RigidBody3D
 	for p in state:
 		var v = state[p]
-		_set_value(p, v.duplicate(true) if (v is Array or v is Dictionary) else v)
+		v = v.duplicate(true) if (v is Array or v is Dictionary) else v
+		if body and _load_physics_property(body, p, v):
+			continue
+		_set_value(p, v)
+		
+# Returns true if the property was handled through the physics server
+func _load_physics_property(body: RigidBody3D, p: String, v) -> bool:
+	var rid := body.get_rid()
+	match p:
+		"global_transform":
+			PhysicsServer3D.body_set_state(rid, PhysicsServer3D.BODY_STATE_TRANSFORM, v)
+		"global_position":
+			PhysicsServer3D.body_set_state(rid, PhysicsServer3D.BODY_STATE_TRANSFORM,
+					Transform3D(body.global_transform.basis, v))
+		"linear_velocity":
+			PhysicsServer3D.body_set_state(rid, PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY, v)
+		"angular_velocity":
+			PhysicsServer3D.body_set_state(rid, PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY, v)
+		_:
+			return false
+	return true
 
 # below are helper functions for converting names to names usable in code and getting variables and values from the names
 # i only kinda get how a lot of this works and dont at all for other parts but it works

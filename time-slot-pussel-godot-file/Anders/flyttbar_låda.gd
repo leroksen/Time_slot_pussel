@@ -12,9 +12,12 @@ extends RigidBody3D
 func _ready() -> void:
 	pass # Replace with function body.
 
+func load_save():
+	
+	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 func interact(holder) -> void:

@@ -6,7 +6,9 @@ const JUMP_VELOCITY = 4.5
 
 #easier acces to the raycast and a bool for if a interactable is overlapping with the raycast
 @onready var cast := $RayCast3D
+@onready var carry_point := $Camera3D/carry_point
 var visible_interactable = null
+
 
 func _ready() -> void:
 	#removes the mouse from the screen should be moved to different script when a menus are added

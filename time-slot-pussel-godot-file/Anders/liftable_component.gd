@@ -4,6 +4,7 @@ class_name liftable_component
 @export var target : Node
 
 #Alla holders behöver en "carry_point" kopplad till kameran, om inga kamera, synd. Lös det.
+#har ändrat så att alla holders behöver en variabel som heter carry_point som är definerade på de
 var holder
 var is_held := false
 
@@ -13,13 +14,13 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	
 	#Hold
 	if is_held == true:
 		#Utifrån den som håller lådan, hitta dens bär_punkt för att hitta rörelse vektorn 
 		
-		var lifting_point = holder.get_node("Camera3D/carry_point").global_position
+		var lifting_point = holder.carry_point.global_position
 		var object_center = self.global_position
 		var carrying_vector = lifting_point - object_center
 		

@@ -6,16 +6,8 @@ extends Node3D
 #function that flips what door is open
 #rudamentary could be better as it only makes them invisible and turns of their collision with the player
 func flip():
-	if d_1.get_collision_layer_value(1):
-		d_1.collision_layer = false
-		d_1.visible = false
-	else:
-		d_1.collision_layer = true
-		d_1.visible = true
+	d_1.collision_layer = !d_1.collision_layer
+	d_1.visible = !d_1.visible
 	
-	if d_2.get_collision_layer_value(1):
-		d_2.collision_layer = false
-		d_2.visible = false
-	else: 
-		d_2.collision_layer = true
-		d_2.visible = true
+	d_2.collision_layer = !d_2.collision_layer
+	d_2.visible = !d_2.visible
