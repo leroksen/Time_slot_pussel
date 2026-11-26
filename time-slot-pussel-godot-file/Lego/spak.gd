@@ -1,4 +1,4 @@
 extends StaticBody3D
 
-func interact():
+func interact(probably_player):
 	$"..".flip()

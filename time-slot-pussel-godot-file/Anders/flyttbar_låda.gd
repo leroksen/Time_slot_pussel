@@ -1,6 +1,13 @@
-extends CharacterBody3D
-var is_held := false
-@onready var player = $"../Karaktär"
+extends RigidBody3D
+
+@onready var liftable = $liftable_component
+
+# Skriv om all kod så 
+# Hållning utförs av en komponent
+# Inga direkta definitioner till spelaren, använd interact signal
+# Bygg om med rigidbody istället för karaktärbody (kanske)
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -8,26 +15,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	velocity = Vector3.ZERO
-	
-	#Hold
-	if is_held == true:
-		self.reparent(player.find_child('carry_point'))
-		if global_position.distance_to(player.find_child('carry_point').global_position) > 0.1 and global_position.distance_to(player.find_child('carry_point').global_position) < 3:
-			velocity = ((player.find_child('carry_point').global_position - global_position).normalized()) * 10
-		elif global_position.distance_to(player.find_child('carry_point').global_position) >= 3:
-			is_held = false
-		
-		
-		move_and_slide()
+	pass
 
-	#Drop
-	elif is_held == false:
-		self.reparent(player.get_parent())
-		
-		velocity += get_gravity()/5
-		move_and_slide()
-
-func interact() -> void:
-	is_held = !is_held
+func interact(holder) -> void:
+	self.liftable.get_lifted(holder)
 	

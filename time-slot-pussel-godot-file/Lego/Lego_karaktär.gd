@@ -37,7 +37,7 @@ func _physics_process(delta: float) -> void:
 	
 	if visible_interactable:
 		if Input.is_action_just_pressed("Interact"):
-			visible_interactable.interact()
+			visible_interactable.interact(self)
 	
 	#handles if there is an interactable overlapping with the raycast and saves it
 	if cast.get_collider():
