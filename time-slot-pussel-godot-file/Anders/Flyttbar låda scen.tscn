@@ -16,7 +16,7 @@ script = ExtResource("1_ouhlm")
 [node name="time_save_component" type="Node" parent="." unique_id=1662584159 node_paths=PackedStringArray("target")]
 script = ExtResource("2_d4uba")
 target = NodePath("..")
-properties = Array[String](["linear_velocity", "global_position"])
+properties = Array[String](["linear_velocity", "global_transform", "angular_velocity"])
 metadata/_custom_type_script = "uid://gu5j3x3ehp5a"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=704757415]
