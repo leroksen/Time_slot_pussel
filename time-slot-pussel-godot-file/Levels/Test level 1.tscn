@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dwxsorb1subku"]
 
 [ext_resource type="PackedScene" uid="uid://drxeyfe37n0cm" path="res://Lego/Karaktär.tscn" id="2_jcihl"]
+[ext_resource type="PackedScene" uid="uid://dinlqjqtskebn" path="res://Building blocks/button.tscn" id="3_2671l"]
 [ext_resource type="PackedScene" uid="uid://cahpuhyugkiq0" path="res://Ui/UI.tscn" id="3_jcihl"]
 [ext_resource type="PackedScene" uid="uid://d4flumqcrrr7v" path="res://Building blocks/lever.tscn" id="4_c7m0h"]
 [ext_resource type="PackedScene" uid="uid://einyy4kmyl48" path="res://Lego/moving_platform.tscn" id="4_gpce4"]
@@ -53,7 +54,7 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1356211676]
 environment = SubResource("Environment_gpce4")
 
-[node name="Karaktär" parent="." unique_id=1634495223 instance=ExtResource("2_jcihl")]
+[node name="Karaktär" parent="." unique_id=1634495223 groups=["Button_weight"] instance=ExtResource("2_jcihl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.118968, 1.6419499, 0)
 
 [node name="Ui" parent="." unique_id=1494267920 instance=ExtResource("3_jcihl")]
@@ -76,6 +77,10 @@ mesh = SubResource("BoxMesh_x2p3n")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Basic_geometry/Wall_1" unique_id=531769908]
 shape = SubResource("BoxShape3D_b3vu2")
+
+[node name="Button" parent="Basic_geometry/Wall_1" unique_id=1812634731 node_paths=PackedStringArray("targets") instance=ExtResource("3_2671l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9153838, -2.5, -1.5738056)
+targets = [NodePath("../../../Door"), NodePath("../../../Door2")]
 
 [node name="Wall_2" type="StaticBody3D" parent="Basic_geometry" unique_id=1163663686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -3)

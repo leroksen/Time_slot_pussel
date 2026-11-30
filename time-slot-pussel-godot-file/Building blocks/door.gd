@@ -37,6 +37,10 @@ func toggle() -> void:
 	slot_activated = false
 	is_open = !is_open
 
+func set_powered(powered: bool, animate := true) -> void:
+	slot_activated = not animate   # your flag: false means "animate next change"
+	is_open = (initial_state == State.OPEN) != powered
+
 func _apply(animate := true) -> void:
 	var target := closed_pos + (open_offset if is_open else Vector3.ZERO)
 	if _tween:

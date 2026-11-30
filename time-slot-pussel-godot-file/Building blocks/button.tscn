@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dinlqjqtskebn"]
+
+[ext_resource type="Script" uid="uid://bkfoscmphmyge" path="res://Building blocks/button.gd" id="1_g00vn"]
+[ext_resource type="Script" uid="uid://gu5j3x3ehp5a" path="res://time_save_component.gd" id="2_lqvku"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8vb8n"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_x2p3n"]
+height = 0.1
+radius = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8vb8n"]
+height = 0.25
+radius = 0.75
+
+[node name="Button" type="AnimatableBody3D" unique_id=1812634731]
+script = ExtResource("1_g00vn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1306255556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("CylinderMesh_8vb8n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2126816300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("CylinderShape3D_x2p3n")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=929113818]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1432278763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("CylinderShape3D_8vb8n")
+
+[node name="time_save_component" type="Node" parent="." unique_id=1775868698 node_paths=PackedStringArray("target")]
+script = ExtResource("2_lqvku")
+target = NodePath("..")
+properties = Array[String](["is_up"])
+metadata/_custom_type_script = "uid://gu5j3x3ehp5a"
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
