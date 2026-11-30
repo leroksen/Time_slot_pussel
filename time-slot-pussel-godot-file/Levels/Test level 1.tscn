@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://dwxsorb1subku"]
 
-[ext_resource type="PackedScene" uid="uid://x6b4sr0qavqx" path="res://Lego/Dörr_flip_flop.tscn" id="1_7h25h"]
 [ext_resource type="PackedScene" uid="uid://drxeyfe37n0cm" path="res://Lego/Karaktär.tscn" id="2_jcihl"]
 [ext_resource type="PackedScene" uid="uid://cahpuhyugkiq0" path="res://Ui/UI.tscn" id="3_jcihl"]
+[ext_resource type="PackedScene" uid="uid://d4flumqcrrr7v" path="res://Building blocks/lever.tscn" id="4_c7m0h"]
 [ext_resource type="PackedScene" uid="uid://einyy4kmyl48" path="res://Lego/moving_platform.tscn" id="4_gpce4"]
+[ext_resource type="PackedScene" uid="uid://nxiwljderua8" path="res://Building blocks/Door.tscn" id="5_2671l"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7h25h"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -16,14 +17,6 @@ sky_material = SubResource("ProceduralSkyMaterial_7h25h")
 background_mode = 2
 sky = SubResource("Sky_jcihl")
 glow_enabled = true
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_c7m0h"]
-resource_local_to_scene = true
-size = Vector3(0.2, 2, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_2671l"]
-resource_local_to_scene = true
-size = Vector3(0.2, 2, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8vb8n"]
 size = Vector3(10, 1, 5)
@@ -59,30 +52,6 @@ shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1356211676]
 environment = SubResource("Environment_gpce4")
-
-[node name="DörrFlipFlop" parent="." unique_id=898321885 instance=ExtResource("1_7h25h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-
-[node name="Dörr_1" parent="DörrFlipFlop" index="0" unique_id=722642465]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
-
-[node name="Dörr_1_collision_shape" parent="DörrFlipFlop/Dörr_1" index="0" unique_id=912581379]
-shape = SubResource("BoxShape3D_c7m0h")
-
-[node name="Dörr_1_mesh" parent="DörrFlipFlop/Dörr_1" index="1" unique_id=524658657]
-mesh = SubResource("BoxMesh_2671l")
-
-[node name="Dörr_2" parent="DörrFlipFlop" index="1" unique_id=1229824965]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
-
-[node name="Dörr_2_collision_shape" parent="DörrFlipFlop/Dörr_2" index="0" unique_id=710294435]
-shape = SubResource("BoxShape3D_c7m0h")
-
-[node name="Dörr_2_mesh" parent="DörrFlipFlop/Dörr_2" index="1" unique_id=760487876]
-mesh = SubResource("BoxMesh_2671l")
-
-[node name="Spak" parent="DörrFlipFlop" index="2" unique_id=957089133]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2086244, -0.5, -1.9289662)
 
 [node name="Karaktär" parent="." unique_id=1634495223 instance=ExtResource("2_jcihl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.118968, 1.6419499, 0)
@@ -176,5 +145,17 @@ transform = Transform3D(-4.371132e-08, 0, -1, 0, 0.99999994, 0, 0.99999845, 0, -
 cubic_interp = false
 tilt_enabled = false
 
-[editable path="DörrFlipFlop"]
+[node name="Lever" parent="." unique_id=1135200167 node_paths=PackedStringArray("targets") instance=ExtResource("4_c7m0h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.741119, 0.5, -1.8613915)
+targets = [NodePath("../Door"), NodePath("../Door2")]
+
+[node name="Door" parent="." unique_id=1017589994 instance=ExtResource("5_2671l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.5, 0)
+open_offset = Vector3(0, -2.1, 0)
+
+[node name="Door2" parent="." unique_id=103246542 instance=ExtResource("5_2671l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 0)
+initial_state = 1
+open_offset = Vector3(0, -2.1, 0)
+
 [editable path="MovingPlatform"]

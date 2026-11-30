@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://nxiwljderua8"]
+
+[ext_resource type="Script" uid="uid://dni56buvcu77a" path="res://Building blocks/door.gd" id="1_55md0"]
+[ext_resource type="Script" uid="uid://gu5j3x3ehp5a" path="res://time_save_component.gd" id="2_56qlr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x2p3n"]
+size = Vector3(0.2, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8vb8n"]
+size = Vector3(0.2, 2, 1)
+
+[node name="Door" type="AnimatableBody3D" unique_id=1017589994]
+script = ExtResource("1_55md0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1638122382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x2p3n")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=418714309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_8vb8n")
+
+[node name="time_save_component" type="Node" parent="." unique_id=65870024 node_paths=PackedStringArray("target")]
+script = ExtResource("2_56qlr")
+target = NodePath("..")
+properties = Array[String](["is_open"])
+metadata/_custom_type_script = "uid://gu5j3x3ehp5a"

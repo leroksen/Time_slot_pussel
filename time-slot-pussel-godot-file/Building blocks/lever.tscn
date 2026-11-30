@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d4flumqcrrr7v"]
+
+[ext_resource type="Script" uid="uid://b2ecp3n3qgpni" path="res://lever.gd" id="1_xhivj"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_8vb8n"]
+size = Vector3(0.1, 1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x2p3n"]
+size = Vector3(0.1, 1, 0.1)
+
+[node name="Lever" type="StaticBody3D" unique_id=1135200167 groups=["Interactables"]]
+script = ExtResource("1_xhivj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=813927338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_8vb8n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1329890669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_x2p3n")
