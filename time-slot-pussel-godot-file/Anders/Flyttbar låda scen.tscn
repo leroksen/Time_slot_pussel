@@ -8,7 +8,7 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_vm3pp"]
 
-[node name="FlyttbarLåda" type="RigidBody3D" unique_id=3638111 groups=["Interactables"]]
+[node name="FlyttbarLåda" type="RigidBody3D" unique_id=3638111 groups=["Button_weight", "Interactables"]]
 top_level = true
 linear_damp = 10.0
 script = ExtResource("1_ouhlm")

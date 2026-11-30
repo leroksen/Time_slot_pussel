@@ -8,7 +8,7 @@ radius = 0.35
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_8vb8n"]
 radius = 0.35
 
-[node name="Karaktär" type="CharacterBody3D" unique_id=1634495223]
+[node name="Karaktär" type="CharacterBody3D" unique_id=1634495223 groups=["Button_weight"]]
 script = ExtResource("1_sampu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=242556174]

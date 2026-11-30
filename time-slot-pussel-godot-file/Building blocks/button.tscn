@@ -16,6 +16,25 @@ radius = 1.0
 height = 0.25
 radius = 0.75
 
+[sub_resource type="PrismMesh" id="PrismMesh_8vb8n"]
+left_to_right = 0.0
+size = Vector3(0.2, 0.2, 2)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_lqvku"]
+points = PackedVector3Array(0.1, -0.1, 1, -0.1, 0.1, 1, -0.1, -0.1, 1, 0.1, -0.1, -1, -0.1, 0.1, -1, -0.1, -0.1, -1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ih5nl"]
+points = PackedVector3Array(0.1, -0.1, 1, -0.1, 0.1, 1, -0.1, -0.1, 1, 0.1, -0.1, -1, -0.1, 0.1, -1, -0.1, -0.1, -1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vw0nr"]
+points = PackedVector3Array(0.1, -0.1, 1, -0.1, 0.1, 1, -0.1, -0.1, 1, 0.1, -0.1, -1, -0.1, 0.1, -1, -0.1, -0.1, -1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_g0ki6"]
+points = PackedVector3Array(0.1, -0.1, 1, -0.1, 0.1, 1, -0.1, -0.1, 1, 0.1, -0.1, -1, -0.1, 0.1, -1, -0.1, -0.1, -1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8vb8n"]
+size = Vector3(2, 0.1, 2)
+
 [node name="Button" type="AnimatableBody3D" unique_id=1812634731]
 script = ExtResource("1_g00vn")
 
@@ -38,6 +57,42 @@ script = ExtResource("2_lqvku")
 target = NodePath("..")
 properties = Array[String](["is_up"])
 metadata/_custom_type_script = "uid://gu5j3x3ehp5a"
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=901943415]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.1, 0.1, 0)
+mesh = SubResource("PrismMesh_8vb8n")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1650352161]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.1, 0.1, 0)
+shape = SubResource("ConvexPolygonShape3D_lqvku")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=817421879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.1, 0)
+mesh = SubResource("PrismMesh_8vb8n")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=1456780123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.1, 0)
+shape = SubResource("ConvexPolygonShape3D_ih5nl")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=192704695]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.1, -1.1)
+mesh = SubResource("PrismMesh_8vb8n")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=660593908]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.1, -1.1)
+shape = SubResource("ConvexPolygonShape3D_vw0nr")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1388514558]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.1, 1.1)
+mesh = SubResource("PrismMesh_8vb8n")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=1067684144]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.1, 1.1)
+shape = SubResource("ConvexPolygonShape3D_g0ki6")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=1880253977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("BoxMesh_8vb8n")
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
