@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://dob44r14of1r"]
-
-[ext_resource type="Script" uid="uid://gu5j3x3ehp5a" path="res://time_save_component.gd" id="1_gfqmv"]
-
-[node name="Time_save_component" type="Node" unique_id=1459855106]
-script = ExtResource("1_gfqmv")

@@ -3,42 +3,32 @@
 [ext_resource type="Script" uid="uid://gu5j3x3ehp5a" path="res://time_save_component.gd" id="1_k700a"]
 [ext_resource type="Script" uid="uid://dpx5jym6g62sq" path="res://Lego/moving_platform.gd" id="1_vg10d"]
 
-[sub_resource type="Curve3D" id="Curve3D_vg10d"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 5, 0, 0),
-"tilts": PackedFloat32Array(0)
-}
-point_count = 1
-
 [sub_resource type="BoxMesh" id="BoxMesh_8vb8n"]
 size = Vector3(2.5, 0.25, 2.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1tqmg"]
 size = Vector3(2.5, 0.25, 2.5)
 
-[node name="MovingPlatform" type="Node3D" unique_id=1984226275]
+[node name="Moving_platform" type="Path3D" unique_id=1524373830]
 script = ExtResource("1_vg10d")
 
 [node name="time_save_component" type="Node" parent="." unique_id=1573970749 node_paths=PackedStringArray("target")]
 script = ExtResource("1_k700a")
-target = NodePath("../Path3D/PathFollow3D")
+target = NodePath("../PathFollow3D")
 properties = Array[String](["progress_ratio"])
 metadata/_custom_type_script = "uid://gu5j3x3ehp5a"
 
-[node name="Path3D" type="Path3D" parent="." unique_id=1524373830]
-curve = SubResource("Curve3D_vg10d")
-
-[node name="StaticBody3D" type="AnimatableBody3D" parent="Path3D" unique_id=1409258829]
+[node name="StaticBody3D" type="AnimatableBody3D" parent="." unique_id=1409258829]
 transform = Transform3D(-4.371132e-08, 0, 1, 0, 0.99999994, 0, -0.99999845, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Path3D/StaticBody3D" unique_id=409326705]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=409326705]
 mesh = SubResource("BoxMesh_8vb8n")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Path3D/StaticBody3D" unique_id=741660168]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=741660168]
 shape = SubResource("BoxShape3D_1tqmg")
 
-[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=1570979964]
+[node name="PathFollow3D" type="PathFollow3D" parent="." unique_id=1570979964]
 transform = Transform3D(-4.371132e-08, 0, 1, 0, 0.99999994, 0, -0.99999845, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Path3D/PathFollow3D" unique_id=1675923915]
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="PathFollow3D" unique_id=1675923915]
 remote_path = NodePath("../../StaticBody3D")

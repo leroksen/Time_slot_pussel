@@ -1,10 +1,8 @@
 [gd_scene format=3 uid="uid://dwxsorb1subku"]
 
 [ext_resource type="PackedScene" uid="uid://drxeyfe37n0cm" path="res://Lego/Karaktär.tscn" id="2_jcihl"]
-[ext_resource type="PackedScene" uid="uid://dinlqjqtskebn" path="res://Building blocks/button.tscn" id="3_2671l"]
 [ext_resource type="PackedScene" uid="uid://cahpuhyugkiq0" path="res://Ui/UI.tscn" id="3_jcihl"]
 [ext_resource type="PackedScene" uid="uid://d4flumqcrrr7v" path="res://Building blocks/lever.tscn" id="4_c7m0h"]
-[ext_resource type="PackedScene" uid="uid://einyy4kmyl48" path="res://Lego/moving_platform.tscn" id="4_gpce4"]
 [ext_resource type="PackedScene" uid="uid://nxiwljderua8" path="res://Building blocks/Door.tscn" id="5_2671l"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7h25h"]
@@ -37,14 +35,6 @@ size = Vector3(0.5, 1.5, 2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_gpce4"]
 size = Vector3(0.5, 1.5, 2)
 
-[sub_resource type="Curve3D" id="Curve3D_d14y4"]
-closed = true
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0),
-"tilts": PackedFloat32Array(0, 0)
-}
-point_count = 2
-
 [node name="TestLevel1" type="Node3D" unique_id=1234144792]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=284503999]
@@ -54,8 +44,9 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1356211676]
 environment = SubResource("Environment_gpce4")
 
-[node name="Karaktär" parent="." unique_id=1634495223 groups=["Button_weight"] instance=ExtResource("2_jcihl")]
+[node name="Karaktär" parent="." unique_id=1634495223 instance=ExtResource("2_jcihl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.118968, 1.6419499, 0)
+platform_on_leave = 2
 
 [node name="Ui" parent="." unique_id=1494267920 instance=ExtResource("3_jcihl")]
 
@@ -77,10 +68,6 @@ mesh = SubResource("BoxMesh_x2p3n")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Basic_geometry/Wall_1" unique_id=531769908]
 shape = SubResource("BoxShape3D_b3vu2")
-
-[node name="Button" parent="Basic_geometry/Wall_1" unique_id=1812634731 node_paths=PackedStringArray("targets") instance=ExtResource("3_2671l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9153838, -2.5, -1.5738056)
-targets = [NodePath("../../../Door"), NodePath("../../../Door2")]
 
 [node name="Wall_2" type="StaticBody3D" parent="Basic_geometry" unique_id=1163663686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -3)
@@ -135,32 +122,13 @@ metadata/_edit_lock_ = true
 shape = SubResource("BoxShape3D_gpce4")
 metadata/_edit_lock_ = true
 
-[node name="MovingPlatform" parent="." unique_id=1984226275 instance=ExtResource("4_gpce4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2715626, 0, 0)
-move_time = 10.0
-
-[node name="Path3D" parent="MovingPlatform" index="1" unique_id=1524373830]
-curve = SubResource("Curve3D_d14y4")
-
-[node name="StaticBody3D" parent="MovingPlatform/Path3D" index="0" unique_id=1409258829]
-transform = Transform3D(-4.371132e-08, 0, -1, 0, 0.99999994, 0, 0.99999845, 0, -4.371139e-08, 0, 0, 0)
-
-[node name="PathFollow3D" parent="MovingPlatform/Path3D" index="1" unique_id=1570979964]
-transform = Transform3D(-4.371132e-08, 0, -1, 0, 0.99999994, 0, 0.99999845, 0, -4.371139e-08, 0, 0, 0)
-cubic_interp = false
-tilt_enabled = false
-
 [node name="Lever" parent="." unique_id=1135200167 node_paths=PackedStringArray("targets") instance=ExtResource("4_c7m0h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.741119, 0.5, -1.8613915)
 targets = [NodePath("../Door"), NodePath("../Door2")]
 
 [node name="Door" parent="." unique_id=1017589994 instance=ExtResource("5_2671l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.5, 0)
-open_offset = Vector3(0, -2.1, 0)
 
 [node name="Door2" parent="." unique_id=103246542 instance=ExtResource("5_2671l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 0)
 initial_state = 1
-open_offset = Vector3(0, -2.1, 0)
-
-[editable path="MovingPlatform"]
