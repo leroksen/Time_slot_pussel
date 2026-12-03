@@ -1,3 +1,4 @@
+@tool
 extends AnimatableBody3D
 
 @export var targets : Array[Node]
@@ -11,12 +12,23 @@ var _animate := false
 var is_up := true:   # saved
 	set(value):
 		is_up = value
-		if is_node_ready():
+		if is_node_ready() and not Engine.is_editor_hint():
 			_move(_animate)
 
+func _get_configuration_warnings() -> PackedStringArray:
+	var w := PackedStringArray()
+	for t in targets:
+		if t and not t.has_method("set_source"):
+			w.append("%s saknar set_source()" % t.name)
+	return w
+
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
 	Signal_bus.load_requested.connect(_on_load_requested)
-	_refresh(false)
+	for t in targets:
+		t.register_source(self)
+	_refresh.call_deferred(false)  # deferred så att mottagarna hunnit bli klara
 
 func _on_area_3d_body_entered(_body: Node3D) -> void:
 	_refresh(true)
@@ -25,10 +37,10 @@ func _on_area_3d_body_exited(_body: Node3D) -> void:
 	_refresh(true)
 
 func _on_load_requested(_slot: int) -> void:
-	# the saved is_up has just been restored (snapped); wait for physics to update the Area3D
+	# sparade is_up har just återställts (snap); vänta på att fysiken uppdaterar Area3D
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	_refresh(true)   # if nothing is on it, it rises with animation
+	_refresh(true)
 
 func _weight_count() -> int:
 	var n := 0
@@ -39,13 +51,17 @@ func _weight_count() -> int:
 
 func _refresh(animate: bool) -> void:
 	var should_be_up := _weight_count() == 0
-	if should_be_up == is_up:
-		return
-	_animate = animate
-	is_up = should_be_up
-	_animate = false
+	if should_be_up != is_up:
+		_animate = animate
+		is_up = should_be_up
+		_animate = false
+	# Skicka alltid tillståndet, även om det är oförändrat. Efter en laddning
+	# kan mottagarens lista vara inaktuell trots att knappen ser likadan ut.
+	_push(animate)
+
+func _push(animate: bool) -> void:
 	for t in targets:
-		t.set_powered(not is_up, animate)
+		t.set_source(self, not is_up, animate)
 
 func _move(animate: bool) -> void:
 	if _tween:

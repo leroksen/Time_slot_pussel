@@ -45,9 +45,6 @@ func _load_physics_property(body: RigidBody3D, p: String, v) -> bool:
 	match p:
 		"global_transform":
 			PhysicsServer3D.body_set_state(rid, PhysicsServer3D.BODY_STATE_TRANSFORM, v)
-		#"global_position":
-		#	PhysicsServer3D.body_set_state(rid, PhysicsServer3D.BODY_STATE_TRANSFORM,
-		#			Transform3D(body.global_transform.basis, v))
 		"linear_velocity":
 			PhysicsServer3D.body_set_state(rid, PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY, v)
 		"angular_velocity":

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c34564p7jrc0r" path="res://Anders/Flyttbar låda scen.tscn" id="2_krxsn"]
 [ext_resource type="PackedScene" uid="uid://dinlqjqtskebn" path="res://Building blocks/button.tscn" id="3_gh0rt"]
 [ext_resource type="PackedScene" uid="uid://nxiwljderua8" path="res://Building blocks/Door.tscn" id="4_svho8"]
+[ext_resource type="PackedScene" uid="uid://einyy4kmyl48" path="res://Lego/moving_platform.tscn" id="5_svho8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_krxsn"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -28,6 +29,14 @@ size = Vector3(35.921608, 1, 34.685913)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gh0rt"]
 size = Vector3(35.921608, 1, 34.685913)
+
+[sub_resource type="Curve3D" id="Curve3D_lkssx"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
 
 [node name="BoxSandbox" type="Node3D" unique_id=186766664]
 
@@ -75,9 +84,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6094322, 0, -1.2317505)
 shape = SubResource("BoxShape3D_gh0rt")
 metadata/_edit_lock_ = true
 
-[node name="Button" parent="." unique_id=1812634731 node_paths=PackedStringArray("targets") instance=ExtResource("3_gh0rt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9774265, -0.50306034, -4.7039065)
-targets = [NodePath("../Door")]
-
 [node name="Door" parent="." unique_id=1017589994 instance=ExtResource("4_svho8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.295055, -0.50305986, -7.621639)
+mode = 2
+
+[node name="Button" parent="." unique_id=1812634731 node_paths=PackedStringArray("targets") instance=ExtResource("3_gh0rt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9774265, -0.50306034, -4.7039065)
+targets = [NodePath("../Door"), NodePath("../Moving_platform")]
+
+[node name="Button2" parent="." unique_id=1160097821 node_paths=PackedStringArray("targets") instance=ExtResource("3_gh0rt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.385106, -0.5030596, -10.922629)
+targets = [NodePath("../Door"), NodePath("../Moving_platform")]
+
+[node name="Moving_platform" parent="." unique_id=1524373830 instance=ExtResource("5_svho8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.288397, 2.1424503, -12.643835)
+curve = SubResource("Curve3D_lkssx")
+move_time = 10.0
