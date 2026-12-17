@@ -5,6 +5,7 @@ class_name liftable_component
 
 #Alla holders behöver en "carry_point" kopplad till kameran, om inga kamera, synd. Lös det.
 #har ändrat så att alla holders behöver en variabel som heter carry_point som är definerade på de
+#Fann, det är ju smartare än min idé.
 var holder
 var is_held := false
 
