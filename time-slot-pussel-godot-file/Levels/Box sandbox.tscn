@@ -100,3 +100,4 @@ targets = [NodePath("../Door"), NodePath("../Moving_platform")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.288397, 2.1424503, -12.643835)
 curve = SubResource("Curve3D_lkssx")
 move_time = 10.0
+moving_by_default = true
