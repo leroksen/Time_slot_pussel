@@ -29,6 +29,8 @@ window/stretch/aspect="expand"
 
 Interactables=""
 Button_weight="an object that when standing on a button pushes it down"
+player=""
+level=""
 
 [input]
 
