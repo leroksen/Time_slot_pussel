@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://bx0tu5jfi45qs"]
 
-[ext_resource type="Script" uid="uid://d3djlbdhsm0eu" path="res://Lego/Lego_karaktär.gd" id="1_qbej1"]
 [ext_resource type="PackedScene" uid="uid://c34564p7jrc0r" path="res://Anders/Flyttbar låda scen.tscn" id="2_krxsn"]
 [ext_resource type="PackedScene" uid="uid://dinlqjqtskebn" path="res://Building blocks/button.tscn" id="3_gh0rt"]
 [ext_resource type="PackedScene" uid="uid://nxiwljderua8" path="res://Building blocks/Door.tscn" id="4_svho8"]
-[ext_resource type="PackedScene" uid="uid://einyy4kmyl48" path="res://Lego/moving_platform.tscn" id="5_svho8"]
+[ext_resource type="PackedScene" uid="uid://einyy4kmyl48" path="res://Building blocks/moving_platform.tscn" id="5_svho8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_krxsn"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -17,12 +16,6 @@ sky_material = SubResource("ProceduralSkyMaterial_krxsn")
 background_mode = 2
 sky = SubResource("Sky_qbej1")
 glow_enabled = true
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8vb8n"]
-radius = 0.35
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_8vb8n"]
-radius = 0.35
 
 [sub_resource type="BoxMesh" id="BoxMesh_vm3pp"]
 size = Vector3(35.921608, 1, 34.685913)
@@ -39,6 +32,7 @@ _data = {
 point_count = 2
 
 [node name="BoxSandbox" type="Node3D" unique_id=186766664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2009875, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1378181853]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -49,27 +43,6 @@ environment = SubResource("Environment_gh0rt")
 
 [node name="FlyttbarLåda" parent="." unique_id=125694889 instance=ExtResource("2_krxsn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9063656, -0.0030603409, -7.044839)
-
-[node name="Karaktär" type="CharacterBody3D" parent="." unique_id=1634495223 groups=["Button_weight"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.208564, 0.49693966, -2.1316757)
-script = ExtResource("1_qbej1")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Karaktär" unique_id=242556174]
-shape = SubResource("CapsuleShape3D_8vb8n")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Karaktär" unique_id=30993364]
-mesh = SubResource("CapsuleMesh_8vb8n")
-
-[node name="Camera3D" type="Camera3D" parent="Karaktär" unique_id=1990965920]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.31357998)
-
-[node name="carry_point" type="Node3D" parent="Karaktär/Camera3D" unique_id=556104054]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
-
-[node name="RayCast3D" type="RayCast3D" parent="Karaktär" unique_id=125417924]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.30201173)
-target_position = Vector3(0, 0, -2)
-debug_shape_thickness = 5
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1645882507]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0030599, 0)

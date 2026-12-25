@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dkqqb01vn2yxs" path="res://grid_map.tscn" id="1_4ksnl"]
 [ext_resource type="PackedScene" uid="uid://drxeyfe37n0cm" path="res://Lego/Karaktär.tscn" id="2_t42d2"]
-[ext_resource type="PackedScene" uid="uid://einyy4kmyl48" path="res://Lego/moving_platform.tscn" id="3_x68g8"]
+[ext_resource type="PackedScene" uid="uid://einyy4kmyl48" path="res://Building blocks/moving_platform.tscn" id="3_x68g8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g1yk7"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dwxsorb1subku"]
 
 [ext_resource type="PackedScene" uid="uid://drxeyfe37n0cm" path="res://Lego/Karaktär.tscn" id="2_jcihl"]
-[ext_resource type="PackedScene" uid="uid://cahpuhyugkiq0" path="res://Ui/UI.tscn" id="3_jcihl"]
 [ext_resource type="PackedScene" uid="uid://d4flumqcrrr7v" path="res://Building blocks/lever.tscn" id="4_c7m0h"]
 [ext_resource type="PackedScene" uid="uid://nxiwljderua8" path="res://Building blocks/Door.tscn" id="5_2671l"]
 [ext_resource type="PackedScene" uid="uid://c25yq0aisxw55" path="res://Building blocks/level_Transition.tscn" id="5_c7m0h"]
@@ -48,8 +47,6 @@ environment = SubResource("Environment_gpce4")
 [node name="Karaktär" parent="." unique_id=1634495223 groups=["player"] instance=ExtResource("2_jcihl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.118968, 1.6419499, 0)
 platform_on_leave = 2
-
-[node name="Ui" parent="." unique_id=1494267920 instance=ExtResource("3_jcihl")]
 
 [node name="Basic_geometry" type="Node3D" parent="." unique_id=1949116050]
 

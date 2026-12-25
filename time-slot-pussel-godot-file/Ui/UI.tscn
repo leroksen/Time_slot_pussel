@@ -1,10 +1,90 @@
 [gd_scene format=3 uid="uid://cahpuhyugkiq0"]
 
 [ext_resource type="Script" uid="uid://dtuhkilarr2eq" path="res://Ui/interactable_label.gd" id="1_d5ana"]
+[ext_resource type="Script" uid="uid://c735vxoir0po4" path="res://Ui/ui.gd" id="1_kdqom"]
+[ext_resource type="Script" uid="uid://d4l5avey8iprl" path="res://Ui/main_menu.gd" id="2_1xkfk"]
+[ext_resource type="Script" uid="uid://lt1opqsg4e5b" path="res://Ui/level_selection.gd" id="3_1xkfk"]
+[ext_resource type="Script" uid="uid://bwudytn7lj3tv" path="res://Ui/pause_menu.gd" id="5_6ofn5"]
 
 [node name="Ui" type="CanvasLayer" unique_id=1494267920]
+script = ExtResource("1_kdqom")
 
-[node name="Interactable_label" type="Label" parent="." unique_id=731479768]
+[node name="MainMenu" type="Control" parent="." unique_id=403012427]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_1xkfk")
+
+[node name="LevelSelect" type="Control" parent="MainMenu" unique_id=1509556414]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_1xkfk")
+
+[node name="CenterContainer" type="CenterContainer" parent="MainMenu/LevelSelect" unique_id=621002849]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/LevelSelect/CenterContainer" unique_id=1089852129]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainMenu/LevelSelect/CenterContainer/VBoxContainer" unique_id=1492611228]
+layout_mode = 2
+
+[node name="LevelGrid" type="GridContainer" parent="MainMenu/LevelSelect/CenterContainer/VBoxContainer" unique_id=2120552012]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 4
+
+[node name="Home" type="VBoxContainer" parent="MainMenu" unique_id=1767943166]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Start_game_button" type="Button" parent="MainMenu/Home" unique_id=1009734544]
+layout_mode = 2
+text = "Start Game"
+
+[node name="Options_button" type="Button" parent="MainMenu/Home" unique_id=1339767176]
+layout_mode = 2
+text = "Options"
+
+[node name="Chose_level_button" type="Button" parent="MainMenu/Home" unique_id=58812565]
+layout_mode = 2
+text = "Chose level"
+
+[node name="Exit_game_button" type="Button" parent="MainMenu/Home" unique_id=1834002864]
+layout_mode = 2
+text = "Exit game"
+
+[node name="HUD" type="Control" parent="." unique_id=977029957]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Interactable_label" type="Label" parent="HUD" unique_id=731479768]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -20,3 +100,40 @@ text = "F"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("1_d5ana")
+
+[node name="PauseMenu" type="Control" parent="." unique_id=765201855]
+visible = false
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("5_6ofn5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu" unique_id=1982517515]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Resume_button" type="Button" parent="PauseMenu/VBoxContainer" unique_id=1853318738]
+layout_mode = 2
+text = "Resume"
+
+[node name="Restart_button" type="Button" parent="PauseMenu/VBoxContainer" unique_id=393760377]
+layout_mode = 2
+text = "Restart"
+
+[node name="Menu_button" type="Button" parent="PauseMenu/VBoxContainer" unique_id=693151966]
+layout_mode = 2
+text = "Menu"
+
+[connection signal="button_down" from="MainMenu/Home/Start_game_button" to="MainMenu" method="_on_start_game_button_button_down"]
+[connection signal="button_down" from="MainMenu/Home/Options_button" to="MainMenu" method="_on_options_button_button_down"]
+[connection signal="button_down" from="MainMenu/Home/Chose_level_button" to="MainMenu" method="_on_chose_level_button_button_down"]
+[connection signal="button_down" from="MainMenu/Home/Exit_game_button" to="MainMenu" method="_on_exit_game_button_button_down"]
+[connection signal="button_down" from="PauseMenu/VBoxContainer/Resume_button" to="PauseMenu" method="_on_resume_button_button_down"]
+[connection signal="button_down" from="PauseMenu/VBoxContainer/Restart_button" to="PauseMenu" method="_on_restart_button_button_down"]
+[connection signal="button_down" from="PauseMenu/VBoxContainer/Menu_button" to="PauseMenu" method="_on_menu_button_button_down"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c1pp028igog3f"]
 
 [ext_resource type="PackedScene" uid="uid://drxeyfe37n0cm" path="res://Lego/Karaktär.tscn" id="1_80nbo"]
-[ext_resource type="PackedScene" uid="uid://x6b4sr0qavqx" path="res://Lego/Dörr_flip_flop.tscn" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://d0vawap8at2e2" path="res://game.gd" id="1_feb5d"]
 [ext_resource type="PackedScene" uid="uid://cahpuhyugkiq0" path="res://Ui/UI.tscn" id="3_feb5d"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mwb40"]
@@ -16,13 +16,8 @@ background_mode = 2
 sky = SubResource("Sky_80nbo")
 glow_enabled = true
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_8vb8n"]
-size = Vector3(1000, 1, 1000)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8vb8n"]
-size = Vector3(50, 0, 50)
-
-[node name="Game" type="Node3D" unique_id=1904170729]
+[node name="Game" type="Node" unique_id=868814160]
+script = ExtResource("1_feb5d")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2093963918]
 environment = SubResource("Environment_e2o6t")
@@ -31,21 +26,8 @@ environment = SubResource("Environment_e2o6t")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Ground" type="StaticBody3D" parent="." unique_id=661392359]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1576989524]
-shape = SubResource("BoxShape3D_8vb8n")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=775725575]
-mesh = SubResource("BoxMesh_8vb8n")
-
-[node name="DörrFlipFlop" parent="." unique_id=898321885 instance=ExtResource("2_e2o6t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
-
 [node name="Karaktär" parent="." unique_id=1634495223 instance=ExtResource("1_80nbo")]
 
-[node name="DörrFlipFlop2" parent="." unique_id=1408486550 instance=ExtResource("2_e2o6t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.356, 0, -5)
-
 [node name="Ui" parent="." unique_id=1494267920 instance=ExtResource("3_feb5d")]
+
+[node name="LevelContainer" type="Node" parent="." unique_id=552709407]
