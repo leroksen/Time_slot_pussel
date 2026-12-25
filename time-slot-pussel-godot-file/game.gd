@@ -33,7 +33,7 @@ func set_state(new_state: State) -> void:
 	main_menu.visible = state == State.MAIN_MENU
 	hud.visible = state == State.PLAYING
 	pause_menu.visible = state == State.PAUSED
-	get_tree().paused = state == State.PAUSED
+	get_tree().paused = state != State.PLAYING
 
 	if state == State.PLAYING:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

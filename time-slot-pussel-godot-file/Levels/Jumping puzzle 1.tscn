@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://c82uckdt8vt4g"]
 
-[ext_resource type="PackedScene" uid="uid://drxeyfe37n0cm" path="res://Lego/Karaktär.tscn" id="3_2cca2"]
-
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_204we"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -36,9 +34,6 @@ shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=26817244]
 environment = SubResource("Environment_2cca2")
-
-[node name="Karaktär" parent="." unique_id=1634495223 instance=ExtResource("3_2cca2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2623806, 1.3280439)
 
 [node name="Geometri" type="Node3D" parent="." unique_id=2041135437]
 
