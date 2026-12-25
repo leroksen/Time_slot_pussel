@@ -5,14 +5,9 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 #easier acces to the raycast and a bool for if a interactable is overlapping with the raycast
-@onready var cast := $RayCast3D
+@onready var cast := $Camera3D/RayCast3D
 @onready var carry_point := $Camera3D/carry_point
 var visible_interactable = null
-
-
-func _ready() -> void:
-	#removes the mouse from the screen should be moved to different script when a menus are added
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta: float) -> void:
 
@@ -35,7 +30,6 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	
 	if visible_interactable:
 		if Input.is_action_just_pressed("Interact"):
 			visible_interactable.interact(self)
@@ -46,6 +40,8 @@ func _physics_process(delta: float) -> void:
 		if col.is_in_group("Interactables"):
 			Signal_bus.interactable_seen.emit()
 			visible_interactable = col
+		else:
+			visible_interactable = null
 	else: 
 		Signal_bus.interactable_unseen.emit() 
 		visible_interactable = null
@@ -64,5 +60,4 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		$Camera3D.rotation.x += -event.screen_relative.y/600
 		rotation.y += -event.screen_relative.x/600
-		
-		cast.rotation.x += -event.screen_relative.y/600
+		$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -1.5, 1.5)

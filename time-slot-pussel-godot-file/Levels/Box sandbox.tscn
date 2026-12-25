@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c34564p7jrc0r" path="res://Anders/Flyttbar låda scen.tscn" id="2_krxsn"]
 [ext_resource type="PackedScene" uid="uid://dinlqjqtskebn" path="res://Building blocks/button.tscn" id="3_gh0rt"]
 [ext_resource type="PackedScene" uid="uid://nxiwljderua8" path="res://Building blocks/Door.tscn" id="4_svho8"]
+[ext_resource type="PackedScene" uid="uid://dkqqb01vn2yxs" path="res://grid_map.tscn" id="5_lkssx"]
 [ext_resource type="PackedScene" uid="uid://einyy4kmyl48" path="res://Building blocks/moving_platform.tscn" id="5_svho8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_krxsn"]
@@ -74,3 +75,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.288397, 2.1424503, -12.643
 curve = SubResource("Curve3D_lkssx")
 move_time = 10.0
 moving_by_default = true
+
+[node name="GridMap" parent="." unique_id=1504464428 instance=ExtResource("5_lkssx")]
+data = {
+"cells": PackedInt32Array(65535, 0, 0, 131071, 0, 0, 65535, 3, 0, 131071, 3, 0)
+}
+metadata/_editor_floor_ = Vector3(0, 1, 0)
+
+[node name="Door2" parent="." unique_id=260856080 instance=ExtResource("4_svho8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 2)

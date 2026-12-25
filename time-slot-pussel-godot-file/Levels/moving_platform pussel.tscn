@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cpvmleoelb2sy"]
 
 [ext_resource type="PackedScene" uid="uid://dkqqb01vn2yxs" path="res://grid_map.tscn" id="1_4ksnl"]
+[ext_resource type="PackedScene" uid="uid://c25yq0aisxw55" path="res://Building blocks/level_Transition.tscn" id="3_4ksnl"]
 [ext_resource type="PackedScene" uid="uid://einyy4kmyl48" path="res://Building blocks/moving_platform.tscn" id="3_x68g8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g1yk7"]
@@ -15,7 +16,7 @@ background_mode = 2
 sky = SubResource("Sky_p8hbp")
 glow_enabled = true
 
-[sub_resource type="Curve3D" id="Curve3D_4n68u"]
+[sub_resource type="Curve3D" id="Curve3D_t42d2"]
 resource_local_to_scene = true
 closed = true
 _data = {
@@ -41,5 +42,8 @@ data = {
 
 [node name="MovingPlatform" parent="." unique_id=1984226275 instance=ExtResource("3_x68g8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -3)
-curve = SubResource("Curve3D_4n68u")
+curve = SubResource("Curve3D_t42d2")
 move_time = 10.0
+
+[node name="LevelTransition" parent="." unique_id=902887615 instance=ExtResource("3_4ksnl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 1, -12)

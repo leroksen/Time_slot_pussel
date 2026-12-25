@@ -21,10 +21,10 @@ mesh = SubResource("CapsuleMesh_8vb8n")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1990965920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.31357998)
 
-[node name="carry_point" type="Node3D" parent="Camera3D" unique_id=556104054 groups=["Button_weight"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
-
-[node name="RayCast3D" type="RayCast3D" parent="." unique_id=125417924]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.30201173)
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=125417924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.011568248)
 target_position = Vector3(0, 0, -2)
 debug_shape_thickness = 5
+
+[node name="carry_point" type="Node3D" parent="Camera3D" unique_id=556104054 groups=["Button_weight"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
